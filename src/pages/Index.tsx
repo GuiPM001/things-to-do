@@ -1,12 +1,104 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState } from "react";
+import { MapPin } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { usePlaces } from "@/hooks/usePlaces";
+import { PlaceCard } from "@/components/PlaceCard";
+import { AddPlaceDialog } from "@/components/AddPlaceDialog";
+import { RatingDialog } from "@/components/RatingDialog";
+import { CategoryFilter } from "@/components/CategoryFilter";
+import type { PlaceCategory } from "@/types/place";
 
 const Index = () => {
+  const { wishlist, visited, addPlace, deletePlace, markVisited, updateRating } = usePlaces();
+  const [filter, setFilter] = useState<PlaceCategory | "all">("all");
+  const [ratingTarget, setRatingTarget] = useState<string | null>(null);
+
+  const ratingPlace = wishlist.find((p) => p.id === ratingTarget);
+
+  const filteredWishlist = filter === "all" ? wishlist : wishlist.filter((p) => p.category === filter);
+  const filteredVisited = filter === "all" ? visited : visited.filter((p) => p.category === filter);
+
+  const handleMarkVisited = (id: string) => setRatingTarget(id);
+
+  const handleConfirmRating = (rating: number) => {
+    if (ratingTarget) {
+      markVisited(ratingTarget, rating);
+      setRatingTarget(null);
+    }
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="border-b border-border bg-background/80 backdrop-blur-sm sticky top-0 z-10">
+        <div className="max-w-3xl mx-auto px-4 py-5 flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <MapPin className="h-5 w-5 text-primary" />
+            <h1 className="text-xl font-bold tracking-tight text-foreground">Meus Lugares</h1>
+          </div>
+          <AddPlaceDialog onAdd={addPlace} />
+        </div>
+      </header>
+
+      {/* Content */}
+      <main className="max-w-3xl mx-auto px-4 py-8">
+        <Tabs defaultValue="wishlist" className="space-y-6">
+          <TabsList className="w-full grid grid-cols-2">
+            <TabsTrigger value="wishlist" className="gap-1.5">
+              Quero ir <span className="text-muted-foreground text-xs">({wishlist.length})</span>
+            </TabsTrigger>
+            <TabsTrigger value="visited" className="gap-1.5">
+              Já fui <span className="text-muted-foreground text-xs">({visited.length})</span>
+            </TabsTrigger>
+          </TabsList>
+
+          <CategoryFilter selected={filter} onChange={setFilter} />
+
+          <TabsContent value="wishlist" className="space-y-4 mt-0">
+            {filteredWishlist.length === 0 ? (
+              <div className="text-center py-16 text-muted-foreground">
+                <MapPin className="h-10 w-10 mx-auto mb-3 opacity-30" />
+                <p className="text-sm">Nenhum lugar na lista de desejos</p>
+              </div>
+            ) : (
+              filteredWishlist.map((place) => (
+                <PlaceCard
+                  key={place.id}
+                  place={place}
+                  onDelete={deletePlace}
+                  onMarkVisited={handleMarkVisited}
+                />
+              ))
+            )}
+          </TabsContent>
+
+          <TabsContent value="visited" className="space-y-4 mt-0">
+            {filteredVisited.length === 0 ? (
+              <div className="text-center py-16 text-muted-foreground">
+                <MapPin className="h-10 w-10 mx-auto mb-3 opacity-30" />
+                <p className="text-sm">Nenhum lugar visitado ainda</p>
+              </div>
+            ) : (
+              filteredVisited.map((place) => (
+                <PlaceCard
+                  key={place.id}
+                  place={place}
+                  onDelete={deletePlace}
+                  onUpdateRating={updateRating}
+                />
+              ))
+            )}
+          </TabsContent>
+        </Tabs>
+      </main>
+
+      {/* Rating Dialog */}
+      <RatingDialog
+        open={!!ratingTarget}
+        placeName={ratingPlace?.name ?? ""}
+        onConfirm={handleConfirmRating}
+        onCancel={() => setRatingTarget(null)}
+      />
     </div>
   );
 };

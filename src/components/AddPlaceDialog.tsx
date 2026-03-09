@@ -1,0 +1,81 @@
+import { useState } from "react";
+import { Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription,
+} from "@/components/ui/dialog";
+import {
+  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
+} from "@/components/ui/select";
+import type { Place, PlaceCategory } from "@/types/place";
+
+interface AddPlaceDialogProps {
+  onAdd: (place: Omit<Place, "id">) => void;
+}
+
+export function AddPlaceDialog({ onAdd }: AddPlaceDialogProps) {
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [category, setCategory] = useState<PlaceCategory>("restaurante");
+  const [location, setLocation] = useState("");
+  const [instagramUrl, setInstagramUrl] = useState("");
+
+  const reset = () => {
+    setName("");
+    setCategory("restaurante");
+    setLocation("");
+    setInstagramUrl("");
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !location.trim()) return;
+    onAdd({ name: name.trim(), category, location: location.trim(), instagramUrl: instagramUrl.trim(), visited: false });
+    reset();
+    setOpen(false);
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button className="rounded-full gap-2">
+          <Plus className="h-4 w-4" /> Adicionar lugar
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>Novo lugar</DialogTitle>
+          <DialogDescription>Adicione um lugar que você deseja visitar.</DialogDescription>
+        </DialogHeader>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="space-y-2">
+            <Label htmlFor="name">Nome</Label>
+            <Input id="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Nome do lugar" required />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="category">Categoria</Label>
+            <Select value={category} onValueChange={(v) => setCategory(v as PlaceCategory)}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="restaurante">🍽️ Restaurante</SelectItem>
+                <SelectItem value="experiencia">✨ Experiência</SelectItem>
+                <SelectItem value="ar-livre">🌿 Ar Livre</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="location">Localização</Label>
+            <Input id="location" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Ex: Rua Augusta, São Paulo" required />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="instagram">Link do Instagram</Label>
+            <Input id="instagram" value={instagramUrl} onChange={(e) => setInstagramUrl(e.target.value)} placeholder="https://instagram.com/..." />
+          </div>
+          <Button type="submit" className="w-full">Adicionar</Button>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
