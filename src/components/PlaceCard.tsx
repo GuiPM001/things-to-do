@@ -1,9 +1,10 @@
-import { Instagram, MapPin, Trash2, ArrowRight } from "lucide-react";
+import { MapPin, Trash2, ArrowRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { StarRating } from "@/components/StarRating";
 import { MapEmbed } from "@/components/MapEmbed";
+import { InstagramEmbed } from "@/components/InstagramEmbed";
 import { type Place, categoryLabels, categoryIcons } from "@/types/place";
 
 interface PlaceCardProps {
@@ -51,21 +52,11 @@ export function PlaceCard({ place, onDelete, onMarkVisited, onUpdateRating }: Pl
         {/* Map for visited places */}
         {place.visited && <MapEmbed location={place.location} />}
 
-        {/* Instagram + Actions */}
-        <div className="flex items-center justify-between pt-1">
-          {place.instagramUrl ? (
-            <a
-              href={place.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <Instagram className="h-4 w-4" />
-              <span>Instagram</span>
-            </a>
-          ) : (
-            <span />
-          )}
+        {/* Instagram Embed */}
+        {place.instagramUrl && <InstagramEmbed url={place.instagramUrl} />}
+
+        {/* Actions */}
+        <div className="flex items-center justify-end pt-1">
 
           {!place.visited && onMarkVisited && (
             <Button
