@@ -1,9 +1,10 @@
-import { Instagram, MapPin, Trash2, ArrowRight } from "lucide-react";
+import { MapPin, Trash2, ArrowRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { StarRating } from "@/components/StarRating";
 import { MapEmbed } from "@/components/MapEmbed";
+import { InstagramEmbed } from "@/components/InstagramEmbed";
 import { type Place, categoryLabels, categoryIcons } from "@/types/place";
 
 interface PlaceCardProps {
