@@ -76,7 +76,7 @@ const Index = () => {
             {filteredVisited.length === 0 ? (
               <div className="text-center py-16 text-muted-foreground">
                 <MapPin className="h-10 w-10 mx-auto mb-3 opacity-30" />
-                <p className="text-sm">Nenhum lugar visitado ainda</p>
+                <p className="text-sm">Nenhum item concluído ainda</p>
               </div>
             ) : (
               filteredVisited.map((place) => (
