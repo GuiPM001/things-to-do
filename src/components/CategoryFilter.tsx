@@ -7,7 +7,7 @@ interface CategoryFilterProps {
   onChange: (category: PlaceCategory | "all") => void;
 }
 
-const categories: (PlaceCategory | "all")[] = ["all", "restaurante", "experiencia", "ar-livre"];
+const categories: (PlaceCategory | "all")[] = ["all", "restaurante", "experiencia", "midia"];
 
 export function CategoryFilter({ selected, onChange }: CategoryFilterProps) {
   return (
