@@ -34,7 +34,7 @@ const Index = () => {
         <div className="max-w-3xl mx-auto px-4 py-5 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <MapPin className="h-5 w-5 text-primary" />
-            <h1 className="text-xl font-bold tracking-tight text-foreground">Meus Lugares</h1>
+            <h1 className="text-xl font-bold tracking-tight text-foreground">Minha Lista</h1>
           </div>
           <AddPlaceDialog onAdd={addPlace} />
         </div>
