@@ -34,7 +34,7 @@ const Index = () => {
         <div className="max-w-3xl mx-auto px-4 py-5 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <MapPin className="h-5 w-5 text-primary" />
-            <h1 className="text-xl font-bold tracking-tight text-foreground">Meus Lugares</h1>
+            <h1 className="text-xl font-bold tracking-tight text-foreground">Minha Lista</h1>
           </div>
           <AddPlaceDialog onAdd={addPlace} />
         </div>
@@ -45,10 +45,10 @@ const Index = () => {
         <Tabs defaultValue="wishlist" className="space-y-6">
           <TabsList className="w-full grid grid-cols-2">
             <TabsTrigger value="wishlist" className="gap-1.5">
-              Quero ir <span className="text-muted-foreground text-xs">({wishlist.length})</span>
+              Quero conhecer <span className="text-muted-foreground text-xs">({wishlist.length})</span>
             </TabsTrigger>
             <TabsTrigger value="visited" className="gap-1.5">
-              Já fui <span className="text-muted-foreground text-xs">({visited.length})</span>
+              Já conheço <span className="text-muted-foreground text-xs">({visited.length})</span>
             </TabsTrigger>
           </TabsList>
 
@@ -58,7 +58,7 @@ const Index = () => {
             {filteredWishlist.length === 0 ? (
               <div className="text-center py-16 text-muted-foreground">
                 <MapPin className="h-10 w-10 mx-auto mb-3 opacity-30" />
-                <p className="text-sm">Nenhum lugar na lista de desejos</p>
+                <p className="text-sm">Nenhum item na lista</p>
               </div>
             ) : (
               filteredWishlist.map((place) => (
@@ -76,7 +76,7 @@ const Index = () => {
             {filteredVisited.length === 0 ? (
               <div className="text-center py-16 text-muted-foreground">
                 <MapPin className="h-10 w-10 mx-auto mb-3 opacity-30" />
-                <p className="text-sm">Nenhum lugar visitado ainda</p>
+                <p className="text-sm">Nenhum item concluído ainda</p>
               </div>
             ) : (
               filteredVisited.map((place) => (

@@ -64,7 +64,7 @@ export function PlaceCard({ place, onDelete, onMarkVisited, onUpdateRating }: Pl
               onClick={() => onMarkVisited(place.id)}
               className="rounded-full gap-1.5"
             >
-              Já fui! <ArrowRight className="h-3.5 w-3.5" />
+              Concluído! <ArrowRight className="h-3.5 w-3.5" />
             </Button>
           )}
         </div>
