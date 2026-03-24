@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { StarRating } from "@/components/StarRating";
 import { MapEmbed } from "@/components/MapEmbed";
 import { InstagramEmbed } from "@/components/InstagramEmbed";
+import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import { type Place, categoryLabels, categoryIcons } from "@/types/place";
 
 interface PlaceCardProps {
