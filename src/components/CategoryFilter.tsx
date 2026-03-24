@@ -18,9 +18,12 @@ export function CategoryFilter({ selected, onChange }: CategoryFilterProps) {
           variant={selected === cat ? "default" : "outline"}
           size="sm"
           onClick={() => onChange(cat)}
-          className={cn("rounded-full text-xs")}
+          className={cn(
+            "rounded-full text-xs font-bold transition-all",
+            selected === cat && "shadow-md shadow-primary/25"
+          )}
         >
-          {cat === "all" ? "📍 Todos" : `${categoryIcons[cat]} ${categoryLabels[cat]}`}
+          {cat === "all" ? "🌈 Todos" : `${categoryIcons[cat]} ${categoryLabels[cat]}`}
         </Button>
       ))}
     </div>

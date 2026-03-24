@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MapPin } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { usePlaces } from "@/hooks/usePlaces";
 import { PlaceCard } from "@/components/PlaceCard";
@@ -30,11 +30,13 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-border bg-background/80 backdrop-blur-sm sticky top-0 z-10">
+      <header className="border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-10">
         <div className="max-w-3xl mx-auto px-4 py-5 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <MapPin className="h-5 w-5 text-primary" />
-            <h1 className="text-xl font-bold tracking-tight text-foreground">Minha Lista</h1>
+            <span className="text-2xl">✨</span>
+            <h1 className="text-xl font-extrabold tracking-tight text-foreground">
+              Minha Lista
+            </h1>
           </div>
           <AddPlaceDialog onAdd={addPlace} />
         </div>
@@ -43,12 +45,12 @@ const Index = () => {
       {/* Content */}
       <main className="max-w-3xl mx-auto px-4 py-8">
         <Tabs defaultValue="wishlist" className="space-y-6">
-          <TabsList className="w-full grid grid-cols-2">
-            <TabsTrigger value="wishlist" className="gap-1.5">
-              Quero conhecer <span className="text-muted-foreground text-xs">({wishlist.length})</span>
+          <TabsList className="w-full grid grid-cols-2 rounded-2xl p-1">
+            <TabsTrigger value="wishlist" className="gap-1.5 rounded-xl font-bold">
+              🌟 Quero conhecer <span className="text-muted-foreground text-xs">({wishlist.length})</span>
             </TabsTrigger>
-            <TabsTrigger value="visited" className="gap-1.5">
-              Já conheço <span className="text-muted-foreground text-xs">({visited.length})</span>
+            <TabsTrigger value="visited" className="gap-1.5 rounded-xl font-bold">
+              ✅ Já conheço <span className="text-muted-foreground text-xs">({visited.length})</span>
             </TabsTrigger>
           </TabsList>
 
@@ -57,8 +59,9 @@ const Index = () => {
           <TabsContent value="wishlist" className="space-y-4 mt-0">
             {filteredWishlist.length === 0 ? (
               <div className="text-center py-16 text-muted-foreground">
-                <MapPin className="h-10 w-10 mx-auto mb-3 opacity-30" />
-                <p className="text-sm">Nenhum item na lista</p>
+                <span className="text-5xl block mb-3">🎯</span>
+                <p className="text-sm font-semibold">Nenhum item na lista ainda!</p>
+                <p className="text-xs mt-1">Adicione algo que você quer explorar ✨</p>
               </div>
             ) : (
               filteredWishlist.map((place) => (
@@ -75,8 +78,9 @@ const Index = () => {
           <TabsContent value="visited" className="space-y-4 mt-0">
             {filteredVisited.length === 0 ? (
               <div className="text-center py-16 text-muted-foreground">
-                <MapPin className="h-10 w-10 mx-auto mb-3 opacity-30" />
-                <p className="text-sm">Nenhum item concluído ainda</p>
+                <span className="text-5xl block mb-3">🏆</span>
+                <p className="text-sm font-semibold">Nenhum item concluído ainda</p>
+                <p className="text-xs mt-1">Marque itens como concluídos para vê-los aqui 🎉</p>
               </div>
             ) : (
               filteredVisited.map((place) => (

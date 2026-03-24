@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plus } from "lucide-react";
+import { Plus, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -50,25 +50,27 @@ export function AddPlaceDialog({ onAdd }: AddPlaceDialogProps) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="rounded-full gap-2">
+        <Button className="rounded-full gap-2 font-bold shadow-md shadow-primary/25">
           <Plus className="h-4 w-4" /> Adicionar
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-md rounded-2xl">
         <DialogHeader>
-          <DialogTitle>Novo item</DialogTitle>
-          <DialogDescription>Adicione algo que você quer conhecer.</DialogDescription>
+          <DialogTitle className="flex items-center gap-2 text-lg font-extrabold">
+            <Sparkles className="h-5 w-5 text-primary" /> Novo item
+          </DialogTitle>
+          <DialogDescription>Adicione algo que você quer explorar! 🚀</DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="name">Nome</Label>
-            <Input id="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Nome" required />
+            <Label htmlFor="name" className="font-bold">Nome</Label>
+            <Input id="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Nome" required className="rounded-xl" />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="category">Categoria</Label>
+            <Label htmlFor="category" className="font-bold">Categoria</Label>
             <Select value={category} onValueChange={(v) => setCategory(v as PlaceCategory)}>
-              <SelectTrigger><SelectValue /></SelectTrigger>
-              <SelectContent>
+              <SelectTrigger className="rounded-xl"><SelectValue /></SelectTrigger>
+              <SelectContent className="rounded-xl">
                 <SelectItem value="restaurante">☕ Restaurantes e Cafeterias</SelectItem>
                 <SelectItem value="experiencia">✨ Experiências</SelectItem>
                 <SelectItem value="midia">🎬 Filmes / Séries</SelectItem>
@@ -77,17 +79,19 @@ export function AddPlaceDialog({ onAdd }: AddPlaceDialogProps) {
           </div>
           {category !== "midia" && (
             <div className="space-y-2">
-              <Label htmlFor="location">Localização</Label>
-              <Input id="location" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Ex: Rua Augusta, São Paulo" />
+              <Label htmlFor="location" className="font-bold">Localização</Label>
+              <Input id="location" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Ex: Rua Augusta, São Paulo" className="rounded-xl" />
             </div>
           )}
           {linkLabel && (
             <div className="space-y-2">
-              <Label htmlFor="link">{linkLabel}</Label>
-              <Input id="link" value={instagramUrl} onChange={(e) => setInstagramUrl(e.target.value)} placeholder={linkPlaceholder} />
+              <Label htmlFor="link" className="font-bold">{linkLabel}</Label>
+              <Input id="link" value={instagramUrl} onChange={(e) => setInstagramUrl(e.target.value)} placeholder={linkPlaceholder} className="rounded-xl" />
             </div>
           )}
-          <Button type="submit" className="w-full">Adicionar</Button>
+          <Button type="submit" className="w-full rounded-xl font-bold shadow-md shadow-primary/25">
+            Adicionar ✨
+          </Button>
         </form>
       </DialogContent>
     </Dialog>
