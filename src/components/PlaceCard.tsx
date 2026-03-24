@@ -44,27 +44,27 @@ export function PlaceCard({ place, onDelete, onMarkVisited, onUpdateRating }: Pl
           </Button>
         </div>
 
-        {/* Location (hide for movies) */}
-        {place.category !== "midia" && place.location && (
+        {/* Location for experiences only */}
+        {place.category === "experiencia" && place.location && (
           <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
             <MapPin className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">{place.location}</span>
           </div>
         )}
 
-        {/* Map for visited non-movie places */}
-        {place.visited && place.category !== "midia" && place.location && (
+        {/* Map for visited experiences */}
+        {place.visited && place.category === "experiencia" && place.location && (
           <MapEmbed location={place.location} />
-        )}
-
-        {/* YouTube Embed for movies */}
-        {place.category === "midia" && place.instagramUrl && (
-          <YouTubeEmbed url={place.instagramUrl} />
         )}
 
         {/* Instagram Embed for restaurants */}
         {place.category === "restaurante" && place.instagramUrl && (
           <InstagramEmbed url={place.instagramUrl} />
+        )}
+
+        {/* YouTube Embed for movies */}
+        {place.category === "midia" && place.instagramUrl && (
+          <YouTubeEmbed url={place.instagramUrl} />
         )}
 
         {/* Actions */}
