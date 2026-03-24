@@ -1,4 +1,4 @@
-export type PlaceCategory = "restaurante" | "experiencia" | "ar-livre";
+export type PlaceCategory = "restaurante" | "experiencia" | "midia";
 
 export interface Place {
   id: string;
@@ -11,13 +11,13 @@ export interface Place {
 }
 
 export const categoryLabels: Record<PlaceCategory, string> = {
-  restaurante: "Restaurante",
-  experiencia: "Experiência",
-  "ar-livre": "Ar Livre",
+  restaurante: "Restaurantes e Cafeterias",
+  experiencia: "Experiências",
+  midia: "Filmes / Séries",
 };
 
 export const categoryIcons: Record<PlaceCategory, string> = {
-  restaurante: "🍽️",
+  restaurante: "☕",
   experiencia: "✨",
-  "ar-livre": "🌿",
+  midia: "🎬",
 };

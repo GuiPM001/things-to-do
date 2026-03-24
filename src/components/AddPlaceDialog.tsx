@@ -59,9 +59,9 @@ export function AddPlaceDialog({ onAdd }: AddPlaceDialogProps) {
             <Select value={category} onValueChange={(v) => setCategory(v as PlaceCategory)}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="restaurante">🍽️ Restaurante</SelectItem>
-                <SelectItem value="experiencia">✨ Experiência</SelectItem>
-                <SelectItem value="ar-livre">🌿 Ar Livre</SelectItem>
+                <SelectItem value="restaurante">☕ Restaurantes e Cafeterias</SelectItem>
+                <SelectItem value="experiencia">✨ Experiências</SelectItem>
+                <SelectItem value="midia">🎬 Filmes / Séries</SelectItem>
               </SelectContent>
             </Select>
           </div>
