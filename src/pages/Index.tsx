@@ -45,10 +45,10 @@ const Index = () => {
         <Tabs defaultValue="wishlist" className="space-y-6">
           <TabsList className="w-full grid grid-cols-2">
             <TabsTrigger value="wishlist" className="gap-1.5">
-              Quero ir <span className="text-muted-foreground text-xs">({wishlist.length})</span>
+              Quero conhecer <span className="text-muted-foreground text-xs">({wishlist.length})</span>
             </TabsTrigger>
             <TabsTrigger value="visited" className="gap-1.5">
-              Já fui <span className="text-muted-foreground text-xs">({visited.length})</span>
+              Já conheço <span className="text-muted-foreground text-xs">({visited.length})</span>
             </TabsTrigger>
           </TabsList>
 
