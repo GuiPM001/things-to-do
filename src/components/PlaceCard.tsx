@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { StarRating } from "@/components/StarRating";
 import { MapEmbed } from "@/components/MapEmbed";
 import { InstagramEmbed } from "@/components/InstagramEmbed";
+import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import { type Place, categoryLabels, categoryIcons } from "@/types/place";
 
 interface PlaceCardProps {
@@ -43,17 +44,28 @@ export function PlaceCard({ place, onDelete, onMarkVisited, onUpdateRating }: Pl
           </Button>
         </div>
 
-        {/* Location */}
-        <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
-          <MapPin className="h-3.5 w-3.5 shrink-0" />
-          <span className="truncate">{place.location}</span>
-        </div>
+        {/* Location (hide for movies) */}
+        {place.category !== "midia" && place.location && (
+          <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+            <MapPin className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">{place.location}</span>
+          </div>
+        )}
 
-        {/* Map for visited places */}
-        {place.visited && <MapEmbed location={place.location} />}
+        {/* Map for visited non-movie places */}
+        {place.visited && place.category !== "midia" && place.location && (
+          <MapEmbed location={place.location} />
+        )}
 
-        {/* Instagram Embed */}
-        {place.instagramUrl && <InstagramEmbed url={place.instagramUrl} />}
+        {/* YouTube Embed for movies */}
+        {place.category === "midia" && place.instagramUrl && (
+          <YouTubeEmbed url={place.instagramUrl} />
+        )}
+
+        {/* Instagram Embed for restaurants */}
+        {place.category === "restaurante" && place.instagramUrl && (
+          <InstagramEmbed url={place.instagramUrl} />
+        )}
 
         {/* Actions */}
         <div className="flex items-center justify-end pt-1">
