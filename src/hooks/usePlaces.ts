@@ -1,34 +1,27 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { createClient } from "@vercel/edge-config";
 import type { Place } from "@/types/place";
-
-const STORAGE_KEY = "places-app-data";
 
 export function usePlaces() {
   const [places, setPlaces] = useState<Place[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const isInitialMount = useRef(true);
 
-  // Load places from Edge Config on mount
+  // Load places from API (Redis via Next.js) on mount
   useEffect(() => {
     async function fetchPlaces() {
       try {
-        const edgeConfigUrl = import.meta.env.VITE_EDGE_CONFIG;
+        const response = await fetch("/api/places");
         
-        if (!edgeConfigUrl) {
-          console.warn("Vercel Edge Config URL não configurada.");
-          return;
-        }
-
-        // Utiliza o SDK oficial @vercel/edge-config para buscar
-        const edgeConfig = createClient(edgeConfigUrl);
-        const data = await edgeConfig.get<Place[]>(STORAGE_KEY);
-        
-        if (Array.isArray(data)) {
-          setPlaces(data);
+        if (response.ok) {
+          const data = await response.json();
+          if (Array.isArray(data)) {
+            setPlaces(data);
+          }
+        } else {
+          console.error("Erro na resposta da API:", await response.text());
         }
       } catch (error) {
-        console.error("Erro ao ler do Edge Config:", error);
+        console.error("Erro ao ler dados da API:", error);
       } finally {
         setIsLoading(false);
       }
@@ -37,7 +30,7 @@ export function usePlaces() {
     fetchPlaces();
   }, []);
 
-  // Save places to Edge Config when they change
+  // Save places to API when they change
   useEffect(() => {
     if (isInitialMount.current) {
       isInitialMount.current = false;
@@ -48,33 +41,19 @@ export function usePlaces() {
 
     async function savePlaces() {
       try {
-        const edgeConfigId = import.meta.env.VITE_VERCEL_CONFIG_ID;
-        const apiToken = import.meta.env.VITE_VERCEL_API_TOKEN;
-
-        // O pacote @vercel/edge-config não oferece suporte a escrita no client-side
-        // Portanto, a Rest API oficial deve ser usada para escrita/upsert
-        await fetch(`https://api.vercel.com/v1/edge-config/${edgeConfigId}/items`, {
-          method: 'PATCH',
+        await fetch("/api/places", {
+          method: "POST",
           headers: {
-            Authorization: `Bearer ${apiToken}`,
-            'Content-Type': 'application/json',
+            "Content-Type": "application/json",
           },
-          body: JSON.stringify({
-            items: [
-              {
-                operation: 'upsert',
-                key: STORAGE_KEY,
-                value: places,
-              }
-            ]
-          })
+          body: JSON.stringify({ items: places }),
         });
       } catch (error) {
-        console.error("Erro ao salvar no Edge Config:", error);
+        console.error("Erro ao salvar dados na API:", error);
       }
     }
 
-    const timeout = setTimeout(savePlaces, 1000); // 1s debounce to avoid too many writes
+    const timeout = setTimeout(savePlaces, 1000); // 1s debounce
     return () => clearTimeout(timeout);
   }, [places, isLoading]);
 
