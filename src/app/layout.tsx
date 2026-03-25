@@ -6,8 +6,8 @@ import { Providers } from "@/components/Providers";
 const dmSans = DM_Sans({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Meus Lugares - Lista de Lugares Desejados e Visitados",
-  description: "Organize seus lugares desejados e visitados com localização, categorias e avaliações.",
+  title: "Nossa Lista",
+  description: "Nossa lista de coisas para fazer",
 };
 
 export default function RootLayout({
