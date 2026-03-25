@@ -37,7 +37,7 @@ const Index = () => {
           <div className="flex items-center gap-2.5">
             <span className="text-2xl">✨</span>
             <h1 className="text-xl font-extrabold tracking-tight text-foreground">
-              Minha Lista
+              Nossa Lista
             </h1>
           </div>
           <AddPlaceDialog onAdd={addPlace} />
@@ -59,10 +59,10 @@ const Index = () => {
         <Tabs defaultValue="wishlist" className="space-y-6">
           <TabsList className="w-full grid grid-cols-2 rounded-2xl p-1">
             <TabsTrigger value="wishlist" className="gap-1.5 rounded-xl font-bold">
-              🌟 Quero conhecer <span className="text-muted-foreground text-xs">({wishlist.length})</span>
+              🌟 Queremos <span className="text-muted-foreground text-xs">({wishlist.length})</span>
             </TabsTrigger>
             <TabsTrigger value="visited" className="gap-1.5 rounded-xl font-bold">
-              ✅ Já conheço <span className="text-muted-foreground text-xs">({visited.length})</span>
+              ✅ Realizamos <span className="text-muted-foreground text-xs">({visited.length})</span>
             </TabsTrigger>
           </TabsList>
 

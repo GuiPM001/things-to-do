@@ -4,10 +4,10 @@ export interface Place {
   id: string;
   name: string;
   category: PlaceCategory;
-  location: string;
   instagramUrl: string;
   visited: boolean;
   rating?: number; // 1-5
+  dateChange: Date;
 }
 
 export const categoryLabels: Record<PlaceCategory, string> = {

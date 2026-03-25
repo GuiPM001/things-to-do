@@ -35,7 +35,7 @@ export function InstagramEmbed({ url }: InstagramEmbedProps) {
           title={`Instagram de @${username}`}
           src={embedUrl}
           width="100%"
-          height="320"
+          height="200"
           style={{ border: 0 }}
           loading="lazy"
           allowTransparency

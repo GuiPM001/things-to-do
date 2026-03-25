@@ -12,27 +12,25 @@ import {
 import type { Place, PlaceCategory } from "@/types/place";
 
 interface AddPlaceDialogProps {
-  onAdd: (place: Omit<Place, "id">) => void;
+  onAdd: (place: Omit<Place, "id" | "dateChange">) => void;
 }
 
 export function AddPlaceDialog({ onAdd }: AddPlaceDialogProps) {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [category, setCategory] = useState<PlaceCategory>("restaurante");
-  const [location, setLocation] = useState("");
   const [instagramUrl, setInstagramUrl] = useState("");
 
   const reset = () => {
     setName("");
     setCategory("restaurante");
-    setLocation("");
     setInstagramUrl("");
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
-    onAdd({ name: name.trim(), category, location: location.trim(), instagramUrl: instagramUrl.trim(), visited: false });
+    onAdd({ name: name.trim(), category, instagramUrl: instagramUrl.trim(), visited: false });
     reset();
     setOpen(false);
   };
@@ -77,12 +75,6 @@ export function AddPlaceDialog({ onAdd }: AddPlaceDialogProps) {
               </SelectContent>
             </Select>
           </div>
-          {category !== "midia" && (
-            <div className="space-y-2">
-              <Label htmlFor="location" className="font-bold">Localização</Label>
-              <Input id="location" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Ex: Rua Augusta, São Paulo" className="rounded-xl" />
-            </div>
-          )}
           {linkLabel && (
             <div className="space-y-2">
               <Label htmlFor="link" className="font-bold">{linkLabel}</Label>

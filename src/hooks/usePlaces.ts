@@ -10,12 +10,10 @@ export function usePlaces() {
     async function fetchPlaces() {
       try {
         const response = await fetch("/api/places");
-        
+
         if (response.ok) {
-          const data = await response.json();
-          if (Array.isArray(data)) {
-            setPlaces(data);
-          }
+          const data: Place[] = await response.json();
+          setPlaces(sortPlacesByDateDesc(data));
         } else {
           console.error("Erro na resposta da API:", await response.text());
         }
@@ -44,11 +42,11 @@ export function usePlaces() {
     }
   };
 
-  const addPlace = useCallback((place: Omit<Place, "id">) => {
+  const addPlace = useCallback((place: Omit<Place, "id" | "dateChange">) => {
     setPlaces((prev) => {
-      const updatedPlaces = [...prev, { ...place, id: crypto.randomUUID() }];
+      const updatedPlaces = [...prev, { ...place, id: crypto.randomUUID(), dateChange: new Date() }];
       savePlaces(updatedPlaces);
-      return updatedPlaces;
+      return sortPlacesByDateDesc(updatedPlaces);
     });
   }, []);
 
@@ -56,28 +54,48 @@ export function usePlaces() {
     setPlaces((prev) => {
       const updatedPlaces = prev.filter((p) => p.id !== id);
       savePlaces(updatedPlaces);
-      return updatedPlaces;
+      return sortPlacesByDateDesc(updatedPlaces);
     });
   }, []);
 
   const markVisited = useCallback((id: string, rating: number) => {
     setPlaces((prev) => {
-      const updatedPlaces = prev.map((p) => (p.id === id ? { ...p, visited: true, rating } : p));
+      const updatedPlaces = prev.map((p) =>
+        p.id === id ? { ...p, visited: true, dateChange: new Date(), rating } : p,
+      );
       savePlaces(updatedPlaces);
-      return updatedPlaces;
+      return sortPlacesByDateDesc(updatedPlaces);
     });
   }, []);
 
   const updateRating = useCallback((id: string, rating: number) => {
     setPlaces((prev) => {
-      const updatedPlaces = prev.map((p) => (p.id === id ? { ...p, rating } : p));
+      const updatedPlaces = prev.map((p) =>
+        p.id === id ? { ...p, dateChange: new Date(), rating } : p,
+      );
       savePlaces(updatedPlaces);
-      return updatedPlaces;
+      return sortPlacesByDateDesc(updatedPlaces);
     });
   }, []);
+
+  const sortPlacesByDateDesc = (places: Place[]): Place[] => {
+    return places.sort(
+      (a, b) =>
+        new Date(b.dateChange).getTime() - new Date(a.dateChange).getTime(),
+    );
+  };
 
   const wishlist = places.filter((p) => !p.visited);
   const visited = places.filter((p) => p.visited);
 
-  return { places, wishlist, visited, isLoading, addPlace, deletePlace, markVisited, updateRating };
+  return {
+    places,
+    wishlist,
+    visited,
+    isLoading,
+    addPlace,
+    deletePlace,
+    markVisited,
+    updateRating,
+  };
 }
