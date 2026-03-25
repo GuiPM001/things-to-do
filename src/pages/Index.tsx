@@ -9,7 +9,7 @@ import { CategoryFilter } from "@/components/CategoryFilter";
 import type { PlaceCategory } from "@/types/place";
 
 const Index = () => {
-  const { wishlist, visited, addPlace, deletePlace, markVisited, updateRating } = usePlaces();
+  const { wishlist, visited, isLoading, addPlace, deletePlace, markVisited, updateRating } = usePlaces();
   const [filter, setFilter] = useState<PlaceCategory | "all">("all");
   const [ratingTarget, setRatingTarget] = useState<string | null>(null);
 
@@ -41,6 +41,16 @@ const Index = () => {
           <AddPlaceDialog onAdd={addPlace} />
         </div>
       </header>
+
+      {/* Loading State Overlay */}
+      {isLoading && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/50 backdrop-blur-sm">
+          <div className="flex flex-col items-center gap-4 p-6 bg-card rounded-2xl shadow-xl">
+            <Sparkles className="h-8 w-8 animate-pulse text-amber-400" />
+            <p className="font-semibold text-foreground">Carregando seus itens...</p>
+          </div>
+        </div>
+      )}
 
       {/* Content */}
       <main className="max-w-3xl mx-auto px-4 py-8">

@@ -1,23 +1,85 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import type { Place } from "@/types/place";
 
 const STORAGE_KEY = "places-app-data";
 
-function loadPlaces(): Place[] {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
-  } catch {
-    return [];
-  }
-}
-
 export function usePlaces() {
-  const [places, setPlaces] = useState<Place[]>(loadPlaces);
+  const [places, setPlaces] = useState<Place[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const isInitialMount = useRef(true);
 
+  // Load places from Edge Config on mount
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(places));
-  }, [places]);
+    async function fetchPlaces() {
+      try {
+        const edgeConfigUrl = import.meta.env.VITE_EDGE_CONFIG;
+        
+        if (!edgeConfigUrl) {
+          console.warn("Vercel Edge Config URL não configurados.");
+          return;
+        }
+
+        const response = await fetch(`${edgeConfigUrl}/item/${STORAGE_KEY}`);
+        
+        if (response.ok) {
+          const data = await response.json();
+          if (Array.isArray(data)) {
+            setPlaces(data);
+          }
+        }
+      } catch (error) {
+        console.error("Erro ao ler do Edge Config:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+
+    fetchPlaces();
+  }, []);
+
+  // Save places to Edge Config when they change
+  useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
+
+    if (isLoading) return;
+
+    async function savePlaces() {
+      try {
+        const edgeConfigId = import.meta.env.VITE_EDGE_CONFIG_ID;
+        const apiToken = import.meta.env.VITE_VERCEL_API_TOKEN;
+
+        if (!edgeConfigId || !apiToken) {
+          console.warn("Vercel API Token ou Edge Config ID não configurados para escrita.");
+          return;
+        }
+
+        await fetch(`https://api.vercel.com/v1/edge-config/${edgeConfigId}/items`, {
+          method: 'PATCH',
+          headers: {
+            Authorization: `Bearer ${apiToken}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            items: [
+              {
+                operation: 'upsert',
+                key: STORAGE_KEY,
+                value: places,
+              }
+            ]
+          })
+        });
+      } catch (error) {
+        console.error("Erro ao salvar no Edge Config:", error);
+      }
+    }
+
+    const timeout = setTimeout(savePlaces, 1000); // 1s debounce to avoid too many writes
+    return () => clearTimeout(timeout);
+  }, [places, isLoading]);
 
   const addPlace = useCallback((place: Omit<Place, "id">) => {
     setPlaces((prev) => [...prev, { ...place, id: crypto.randomUUID() }]);
@@ -42,5 +104,5 @@ export function usePlaces() {
   const wishlist = places.filter((p) => !p.visited);
   const visited = places.filter((p) => p.visited);
 
-  return { places, wishlist, visited, addPlace, deletePlace, markVisited, updateRating };
+  return { places, wishlist, visited, isLoading, addPlace, deletePlace, markVisited, updateRating };
 }
