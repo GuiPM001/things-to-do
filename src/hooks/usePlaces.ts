@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
+import { createClient } from "@vercel/edge-config";
 import type { Place } from "@/types/place";
 
 const STORAGE_KEY = "places-app-data";
@@ -15,17 +16,16 @@ export function usePlaces() {
         const edgeConfigUrl = import.meta.env.VITE_EDGE_CONFIG;
         
         if (!edgeConfigUrl) {
-          console.warn("Vercel Edge Config URL não configurados.");
+          console.warn("Vercel Edge Config URL não configurada.");
           return;
         }
 
-        const response = await fetch(`${edgeConfigUrl}/item/${STORAGE_KEY}`);
+        // Utiliza o SDK oficial @vercel/edge-config para buscar
+        const edgeConfig = createClient(edgeConfigUrl);
+        const data = await edgeConfig.get<Place[]>(STORAGE_KEY);
         
-        if (response.ok) {
-          const data = await response.json();
-          if (Array.isArray(data)) {
-            setPlaces(data);
-          }
+        if (Array.isArray(data)) {
+          setPlaces(data);
         }
       } catch (error) {
         console.error("Erro ao ler do Edge Config:", error);
@@ -48,14 +48,11 @@ export function usePlaces() {
 
     async function savePlaces() {
       try {
-        const edgeConfigId = import.meta.env.VITE_EDGE_CONFIG_ID;
+        const edgeConfigId = import.meta.env.VITE_VERCEL_CONFIG_ID;
         const apiToken = import.meta.env.VITE_VERCEL_API_TOKEN;
 
-        if (!edgeConfigId || !apiToken) {
-          console.warn("Vercel API Token ou Edge Config ID não configurados para escrita.");
-          return;
-        }
-
+        // O pacote @vercel/edge-config não oferece suporte a escrita no client-side
+        // Portanto, a Rest API oficial deve ser usada para escrita/upsert
         await fetch(`https://api.vercel.com/v1/edge-config/${edgeConfigId}/items`, {
           method: 'PATCH',
           headers: {
