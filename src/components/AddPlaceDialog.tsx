@@ -72,6 +72,7 @@ export function AddPlaceDialog({ onAdd }: AddPlaceDialogProps) {
                 <SelectItem value="restaurante">☕ Restaurantes e Cafeterias</SelectItem>
                 <SelectItem value="experiencia">✨ Experiências</SelectItem>
                 <SelectItem value="midia">🎬 Filmes / Séries</SelectItem>
+                <SelectItem value="viagem">✈️ Viagens</SelectItem>
               </SelectContent>
             </Select>
           </div>
