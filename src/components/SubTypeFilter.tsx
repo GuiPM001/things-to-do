@@ -115,18 +115,26 @@ export function SubTypeFilter({
   );
 }
 
-function FilterChip({ label, active, onClick }: { label: string; active: boolean; onClick: () => void }) {
+function FilterChip({ label, count, active, onClick }: { label: string; count?: number; active: boolean; onClick: () => void }) {
   return (
     <button
       onClick={onClick}
       className={cn(
-        "px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all border",
+        "px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all border inline-flex items-center gap-1",
         active
           ? "bg-primary text-primary-foreground border-primary shadow-sm"
           : "bg-muted/50 text-muted-foreground border-border hover:bg-muted"
       )}
     >
       {label}
+      {count !== undefined && (
+        <span className={cn(
+          "text-[10px] font-bold min-w-[16px] h-4 rounded-full inline-flex items-center justify-center",
+          active ? "bg-primary-foreground/20" : "bg-muted"
+        )}>
+          {count}
+        </span>
+      )}
     </button>
   );
 }
