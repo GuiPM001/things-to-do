@@ -1,7 +1,8 @@
+import { useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowUpDown, ArrowUp, ArrowDown } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { PlaceCategory } from "@/types/place";
+import type { Place, PlaceCategory } from "@/types/place";
 import {
   restauranteSubTypeLabels,
   experienciaSubTypeLabels,
@@ -21,6 +22,7 @@ interface SubTypeFilterProps {
   onGenreChange: (v: string | "all") => void;
   sortOrder: SortOrder;
   onSortChange: (v: SortOrder) => void;
+  items: Place[];
 }
 
 export function SubTypeFilter({
@@ -33,12 +35,24 @@ export function SubTypeFilter({
   onGenreChange,
   sortOrder,
   onSortChange,
+  items,
 }: SubTypeFilterProps) {
-  const showRestaurante = category === "all" || category === "restaurante";
-  const showExperiencia = category === "all" || category === "experiencia";
-  const showMidia = category === "all" || category === "midia";
+  const showRestaurante = category === "restaurante";
+  const showExperiencia = category === "experiencia";
+  const showMidia = category === "midia";
 
-  const hasFilters = showRestaurante || showExperiencia || showMidia;
+  const counts = useMemo(() => {
+    const catItems = category === "all" ? items : items.filter((p) => p.category === category);
+    const subType: Record<string, number> = {};
+    const midiaType: Record<string, number> = {};
+    const genre: Record<string, number> = {};
+    for (const p of catItems) {
+      if (p.subType) subType[p.subType] = (subType[p.subType] || 0) + 1;
+      if (p.midiaType) midiaType[p.midiaType] = (midiaType[p.midiaType] || 0) + 1;
+      if (p.midiaGenre) genre[p.midiaGenre] = (genre[p.midiaGenre] || 0) + 1;
+    }
+    return { subType, midiaType, genre, total: catItems.length };
+  }, [items, category]);
 
   return (
     <div className="space-y-3">
@@ -59,38 +73,38 @@ export function SubTypeFilter({
       </div>
 
       {/* Subcategory filters */}
-      {hasFilters && (
+      {(showRestaurante || showExperiencia || showMidia) && (
         <div className="flex flex-wrap gap-1.5">
-          {(showRestaurante && category === "restaurante") && (
+          {showRestaurante && (
             <>
-              <FilterChip label="Todos" active={selectedSubType === "all"} onClick={() => onSubTypeChange("all")} />
+              <FilterChip label="Todos" count={counts.total} active={selectedSubType === "all"} onClick={() => onSubTypeChange("all")} />
               {Object.entries(restauranteSubTypeLabels).map(([k, v]) => (
-                <FilterChip key={k} label={v} active={selectedSubType === k} onClick={() => onSubTypeChange(k)} />
+                <FilterChip key={k} label={v} count={counts.subType[k] || 0} active={selectedSubType === k} onClick={() => onSubTypeChange(k)} />
               ))}
             </>
           )}
 
-          {(showExperiencia && category === "experiencia") && (
+          {showExperiencia && (
             <>
-              <FilterChip label="Todos" active={selectedSubType === "all"} onClick={() => onSubTypeChange("all")} />
+              <FilterChip label="Todos" count={counts.total} active={selectedSubType === "all"} onClick={() => onSubTypeChange("all")} />
               {Object.entries(experienciaSubTypeLabels).map(([k, v]) => (
-                <FilterChip key={k} label={v} active={selectedSubType === k} onClick={() => onSubTypeChange(k)} />
+                <FilterChip key={k} label={v} count={counts.subType[k] || 0} active={selectedSubType === k} onClick={() => onSubTypeChange(k)} />
               ))}
             </>
           )}
 
-          {(showMidia && category === "midia") && (
+          {showMidia && (
             <div className="flex flex-col gap-2 w-full">
               <div className="flex flex-wrap gap-1.5">
-                <FilterChip label="Todos" active={selectedMidiaType === "all"} onClick={() => onMidiaTypeChange("all")} />
+                <FilterChip label="Todos" count={counts.total} active={selectedMidiaType === "all"} onClick={() => onMidiaTypeChange("all")} />
                 {Object.entries(midiaTypeLabels).map(([k, v]) => (
-                  <FilterChip key={k} label={v} active={selectedMidiaType === k} onClick={() => onMidiaTypeChange(k)} />
+                  <FilterChip key={k} label={v} count={counts.midiaType[k] || 0} active={selectedMidiaType === k} onClick={() => onMidiaTypeChange(k)} />
                 ))}
               </div>
               <div className="flex flex-wrap gap-1.5">
-                <FilterChip label="Todos gêneros" active={selectedGenre === "all"} onClick={() => onGenreChange("all")} />
+                <FilterChip label="Todos gêneros" count={counts.total} active={selectedGenre === "all"} onClick={() => onGenreChange("all")} />
                 {Object.entries(midiaGenreLabels).map(([k, v]) => (
-                  <FilterChip key={k} label={v} active={selectedGenre === k} onClick={() => onGenreChange(k)} />
+                  <FilterChip key={k} label={v} count={counts.genre[k] || 0} active={selectedGenre === k} onClick={() => onGenreChange(k)} />
                 ))}
               </div>
             </div>
@@ -101,18 +115,26 @@ export function SubTypeFilter({
   );
 }
 
-function FilterChip({ label, active, onClick }: { label: string; active: boolean; onClick: () => void }) {
+function FilterChip({ label, count, active, onClick }: { label: string; count?: number; active: boolean; onClick: () => void }) {
   return (
     <button
       onClick={onClick}
       className={cn(
-        "px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all border",
+        "px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all border inline-flex items-center gap-1",
         active
           ? "bg-primary text-primary-foreground border-primary shadow-sm"
           : "bg-muted/50 text-muted-foreground border-border hover:bg-muted"
       )}
     >
       {label}
+      {count !== undefined && (
+        <span className={cn(
+          "text-[10px] font-bold min-w-[16px] h-4 rounded-full inline-flex items-center justify-center",
+          active ? "bg-primary-foreground/20" : "bg-muted"
+        )}>
+          {count}
+        </span>
+      )}
     </button>
   );
 }

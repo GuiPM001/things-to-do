@@ -110,6 +110,7 @@ const Index = () => {
             onGenreChange={setGenreFilter}
             sortOrder={sortOrder}
             onSortChange={setSortOrder}
+            items={[...wishlist, ...visited]}
           />
 
           <TabsContent value="wishlist" className="space-y-4 mt-0">
