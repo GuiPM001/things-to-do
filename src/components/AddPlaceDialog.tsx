@@ -9,7 +9,8 @@ import {
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
-import type { Place, PlaceCategory } from "@/types/place";
+import type { Place, PlaceCategory, MidiaType, MidiaGenre } from "@/types/place";
+import { restauranteSubTypeLabels, experienciaSubTypeLabels, midiaTypeLabels, midiaGenreLabels } from "@/types/place";
 
 interface AddPlaceDialogProps {
   onAdd: (place: Omit<Place, "id" | "dateChange">) => void;
@@ -20,17 +21,31 @@ export function AddPlaceDialog({ onAdd }: AddPlaceDialogProps) {
   const [name, setName] = useState("");
   const [category, setCategory] = useState<PlaceCategory>("restaurante");
   const [instagramUrl, setInstagramUrl] = useState("");
+  const [subType, setSubType] = useState("");
+  const [midiaType, setMidiaType] = useState<MidiaType>("filme");
+  const [midiaGenre, setMidiaGenre] = useState<MidiaGenre>("drama");
 
   const reset = () => {
     setName("");
     setCategory("restaurante");
     setInstagramUrl("");
+    setSubType("");
+    setMidiaType("filme");
+    setMidiaGenre("drama");
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
-    onAdd({ name: name.trim(), category, instagramUrl: instagramUrl.trim(), visited: false });
+    onAdd({
+      name: name.trim(),
+      category,
+      instagramUrl: instagramUrl.trim(),
+      visited: false,
+      subType: subType || undefined,
+      midiaType: category === "midia" ? midiaType : undefined,
+      midiaGenre: category === "midia" ? midiaGenre : undefined,
+    });
     reset();
     setOpen(false);
   };
@@ -66,7 +81,7 @@ export function AddPlaceDialog({ onAdd }: AddPlaceDialogProps) {
           </div>
           <div className="space-y-2">
             <Label htmlFor="category" className="font-bold">Categoria</Label>
-            <Select value={category} onValueChange={(v) => setCategory(v as PlaceCategory)}>
+            <Select value={category} onValueChange={(v) => { setCategory(v as PlaceCategory); setSubType(""); }}>
               <SelectTrigger className="rounded-xl"><SelectValue /></SelectTrigger>
               <SelectContent className="rounded-xl">
                 <SelectItem value="restaurante">☕ Restaurantes e Cafeterias</SelectItem>
@@ -76,6 +91,63 @@ export function AddPlaceDialog({ onAdd }: AddPlaceDialogProps) {
               </SelectContent>
             </Select>
           </div>
+
+          {/* Subcategory fields */}
+          {category === "restaurante" && (
+            <div className="space-y-2">
+              <Label className="font-bold">Tipo de lugar</Label>
+              <Select value={subType} onValueChange={setSubType}>
+                <SelectTrigger className="rounded-xl"><SelectValue placeholder="Selecione..." /></SelectTrigger>
+                <SelectContent className="rounded-xl">
+                  {Object.entries(restauranteSubTypeLabels).map(([k, v]) => (
+                    <SelectItem key={k} value={k}>{v}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
+
+          {category === "experiencia" && (
+            <div className="space-y-2">
+              <Label className="font-bold">Tipo de experiência</Label>
+              <Select value={subType} onValueChange={setSubType}>
+                <SelectTrigger className="rounded-xl"><SelectValue placeholder="Selecione..." /></SelectTrigger>
+                <SelectContent className="rounded-xl">
+                  {Object.entries(experienciaSubTypeLabels).map(([k, v]) => (
+                    <SelectItem key={k} value={k}>{v}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
+
+          {category === "midia" && (
+            <>
+              <div className="space-y-2">
+                <Label className="font-bold">Tipo</Label>
+                <Select value={midiaType} onValueChange={(v) => setMidiaType(v as MidiaType)}>
+                  <SelectTrigger className="rounded-xl"><SelectValue /></SelectTrigger>
+                  <SelectContent className="rounded-xl">
+                    {Object.entries(midiaTypeLabels).map(([k, v]) => (
+                      <SelectItem key={k} value={k}>{v}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label className="font-bold">Gênero</Label>
+                <Select value={midiaGenre} onValueChange={(v) => setMidiaGenre(v as MidiaGenre)}>
+                  <SelectTrigger className="rounded-xl"><SelectValue /></SelectTrigger>
+                  <SelectContent className="rounded-xl">
+                    {Object.entries(midiaGenreLabels).map(([k, v]) => (
+                      <SelectItem key={k} value={k}>{v}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </>
+          )}
+
           {linkLabel && (
             <div className="space-y-2">
               <Label htmlFor="link" className="font-bold">{linkLabel}</Label>

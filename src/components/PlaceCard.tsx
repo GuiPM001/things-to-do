@@ -6,7 +6,7 @@ import { StarRating } from "@/components/StarRating";
 import { MapEmbed } from "@/components/MapEmbed";
 import { InstagramEmbed } from "@/components/InstagramEmbed";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
-import { type Place, categoryLabels, categoryIcons } from "@/types/place";
+import { type Place, categoryLabels, categoryIcons, restauranteSubTypeLabels, experienciaSubTypeLabels, midiaTypeLabels, midiaGenreLabels } from "@/types/place";
 
 interface PlaceCardProps {
   place: Place;
@@ -35,6 +35,23 @@ export function PlaceCard({ place, onDelete, onMarkVisited, onUpdateRating }: Pl
               <Badge className={`text-xs font-semibold rounded-full px-3 py-0.5 border-0 ${categoryColors[place.category] ?? "bg-secondary text-secondary-foreground"}`}>
                 {categoryIcons[place.category]} {categoryLabels[place.category]}
               </Badge>
+              {place.subType && (place.category === "restaurante" || place.category === "experiencia") && (
+                <Badge variant="outline" className="text-[10px] rounded-full px-2 py-0.5">
+                  {place.category === "restaurante"
+                    ? restauranteSubTypeLabels[place.subType as keyof typeof restauranteSubTypeLabels]
+                    : experienciaSubTypeLabels[place.subType as keyof typeof experienciaSubTypeLabels]}
+                </Badge>
+              )}
+              {place.category === "midia" && place.midiaType && (
+                <Badge variant="outline" className="text-[10px] rounded-full px-2 py-0.5">
+                  {midiaTypeLabels[place.midiaType]}
+                </Badge>
+              )}
+              {place.category === "midia" && place.midiaGenre && (
+                <Badge variant="outline" className="text-[10px] rounded-full px-2 py-0.5">
+                  {midiaGenreLabels[place.midiaGenre]}
+                </Badge>
+              )}
               {place.visited && place.rating && (
                 <StarRating value={place.rating} onChange={(r) => onUpdateRating?.(place.id, r)} size="sm" />
               )}
