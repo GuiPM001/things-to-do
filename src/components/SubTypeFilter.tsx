@@ -8,6 +8,7 @@ import {
   experienciaSubTypeLabels,
   midiaTypeLabels,
   midiaGenreLabels,
+  travelTypeLabels,
 } from "@/types/place";
 
 export type SortOrder = "newest" | "oldest";
@@ -37,10 +38,6 @@ export function SubTypeFilter({
   onSortChange,
   items,
 }: SubTypeFilterProps) {
-  const showRestaurante = category === "restaurante";
-  const showExperiencia = category === "experiencia";
-  const showMidia = category === "midia";
-
   const counts = useMemo(() => {
     const catItems = category === "all" ? items : items.filter((p) => p.category === category);
     const subType: Record<string, number> = {};
@@ -73,9 +70,8 @@ export function SubTypeFilter({
       </div>
 
       {/* Subcategory filters */}
-      {(showRestaurante || showExperiencia || showMidia) && (
         <div className="flex flex-wrap gap-1.5">
-          {showRestaurante && (
+          {category === "restaurante" && (
             <>
               <FilterChip label="Todos" count={counts.total} active={selectedSubType === "all"} onClick={() => onSubTypeChange("all")} />
               {Object.entries(restauranteSubTypeLabels).map(([k, v]) => (
@@ -84,7 +80,7 @@ export function SubTypeFilter({
             </>
           )}
 
-          {showExperiencia && (
+          {category === "experiencia" && (
             <>
               <FilterChip label="Todos" count={counts.total} active={selectedSubType === "all"} onClick={() => onSubTypeChange("all")} />
               {Object.entries(experienciaSubTypeLabels).map(([k, v]) => (
@@ -92,8 +88,17 @@ export function SubTypeFilter({
               ))}
             </>
           )}
+          
+          {category === "viagem" && (
+            <>
+              <FilterChip label="Todos" count={counts.total} active={selectedSubType === "all"} onClick={() => onSubTypeChange("all")} />
+              {Object.entries(travelTypeLabels).map(([k, v]) => (
+                <FilterChip key={k} label={v} count={counts.subType[k] || 0} active={selectedSubType === k} onClick={() => onSubTypeChange(k)} />
+              ))}
+            </>
+          )}
 
-          {showMidia && (
+          {category === "midia" && (
             <div className="flex flex-col gap-2 w-full">
               <div className="flex flex-wrap gap-1.5">
                 <FilterChip label="Todos" count={counts.total} active={selectedMidiaType === "all"} onClick={() => onMidiaTypeChange("all")} />
@@ -110,7 +115,6 @@ export function SubTypeFilter({
             </div>
           )}
         </div>
-      )}
     </div>
   );
 }
@@ -129,10 +133,9 @@ function FilterChip({ label, count, active, onClick }: { label: string; count?: 
       {label}
       {count !== undefined && (
         <span className={cn(
-          "text-[10px] font-bold min-w-[16px] h-4 rounded-full inline-flex items-center justify-center",
-          active ? "bg-primary-foreground/20" : "bg-muted"
+          "text-[10px] font-bold min-w-[16px] h-4 rounded-full inline-flex items-center justify-center"
         )}>
-          {count}
+          ({count})
         </span>
       )}
     </button>
