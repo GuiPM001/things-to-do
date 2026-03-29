@@ -10,10 +10,10 @@ export interface Place {
   name: string;
   category: PlaceCategory;
   instagramUrl: string;
+  location?: string;
   visited: boolean;
   rating?: number;
   dateChange: Date;
-  // Subcategory fields
   subType?: string;
   midiaType?: MidiaType;
   midiaGenre?: MidiaGenre;

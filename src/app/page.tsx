@@ -8,17 +8,52 @@ import { PlaceCard } from "@/components/PlaceCard";
 import { AddPlaceDialog } from "@/components/AddPlaceDialog";
 import { RatingDialog } from "@/components/RatingDialog";
 import { CategoryFilter } from "@/components/CategoryFilter";
-import type { PlaceCategory } from "@/types/place";
+import { SubTypeFilter, type SortOrder } from "@/components/SubTypeFilter";
+import type { PlaceCategory, Place } from "@/types/place";
 
 const Index = () => {
   const { wishlist, visited, isLoading, addPlace, deletePlace, markVisited, updateRating } = usePlaces();
   const [filter, setFilter] = useState<PlaceCategory | "all">("all");
   const [ratingTarget, setRatingTarget] = useState<string | null>(null);
+  const [sortOrder, setSortOrder] = useState<SortOrder>("newest");
+  const [subTypeFilter, setSubTypeFilter] = useState<string | "all">("all");
+  const [midiaTypeFilter, setMidiaTypeFilter] = useState<string | "all">("all");
+  const [genreFilter, setGenreFilter] = useState<string | "all">("all");
 
   const ratingPlace = wishlist.find((p) => p.id === ratingTarget);
 
-  const filteredWishlist = filter === "all" ? wishlist : wishlist.filter((p) => p.category === filter);
-  const filteredVisited = filter === "all" ? visited : visited.filter((p) => p.category === filter);
+  const applyFilters = (list: Place[]) => {
+    let result = filter === "all" ? list : list.filter((p) => p.category === filter);
+
+    if (filter === "restaurante" && subTypeFilter !== "all") {
+      result = result.filter((p) => p.subType === subTypeFilter);
+    }
+    if (filter === "experiencia" && subTypeFilter !== "all") {
+      result = result.filter((p) => p.subType === subTypeFilter);
+    }
+    if (filter === "midia") {
+      if (midiaTypeFilter !== "all") result = result.filter((p) => p.midiaType === midiaTypeFilter);
+      if (genreFilter !== "all") result = result.filter((p) => p.midiaGenre === genreFilter);
+    }
+
+    result.sort((a, b) => {
+      const da = new Date(a.dateChange).getTime();
+      const db = new Date(b.dateChange).getTime();
+      return sortOrder === "newest" ? db - da : da - db;
+    });
+
+    return result;
+  };
+
+  const filteredWishlist = applyFilters(wishlist);
+  const filteredVisited = applyFilters(visited);
+
+  const handleCategoryChange = (cat: PlaceCategory | "all") => {
+    setFilter(cat);
+    setSubTypeFilter("all");
+    setMidiaTypeFilter("all");
+    setGenreFilter("all");
+  };
 
   const handleMarkVisited = (id: string) => setRatingTarget(id);
 
@@ -31,7 +66,6 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
       <header className="border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-10">
         <div className="max-w-3xl mx-auto px-4 py-5 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
@@ -44,7 +78,6 @@ const Index = () => {
         </div>
       </header>
 
-      {/* Loading State Overlay */}
       {isLoading && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/50 backdrop-blur-sm">
           <div className="flex flex-col items-center gap-4 p-6 bg-card rounded-2xl shadow-xl">
@@ -54,7 +87,6 @@ const Index = () => {
         </div>
       )}
 
-      {/* Content */}
       <main className="max-w-3xl mx-auto px-4 py-8">
         <Tabs defaultValue="wishlist" className="space-y-6">
           <TabsList className="w-full grid grid-cols-2 rounded-2xl p-1">
@@ -66,7 +98,19 @@ const Index = () => {
             </TabsTrigger>
           </TabsList>
 
-          <CategoryFilter selected={filter} onChange={setFilter} />
+          <CategoryFilter selected={filter} onChange={handleCategoryChange} />
+
+          <SubTypeFilter
+            category={filter}
+            selectedSubType={subTypeFilter}
+            onSubTypeChange={setSubTypeFilter}
+            selectedMidiaType={midiaTypeFilter}
+            onMidiaTypeChange={setMidiaTypeFilter}
+            selectedGenre={genreFilter}
+            onGenreChange={setGenreFilter}
+            sortOrder={sortOrder}
+            onSortChange={setSortOrder}
+          />
 
           <TabsContent value="wishlist" className="space-y-4 mt-0">
             {filteredWishlist.length === 0 ? (
@@ -77,12 +121,7 @@ const Index = () => {
               </div>
             ) : (
               filteredWishlist.map((place) => (
-                <PlaceCard
-                  key={place.id}
-                  place={place}
-                  onDelete={deletePlace}
-                  onMarkVisited={handleMarkVisited}
-                />
+                <PlaceCard key={place.id} place={place} onDelete={deletePlace} onMarkVisited={handleMarkVisited} />
               ))
             )}
           </TabsContent>
@@ -96,19 +135,13 @@ const Index = () => {
               </div>
             ) : (
               filteredVisited.map((place) => (
-                <PlaceCard
-                  key={place.id}
-                  place={place}
-                  onDelete={deletePlace}
-                  onUpdateRating={updateRating}
-                />
+                <PlaceCard key={place.id} place={place} onDelete={deletePlace} onUpdateRating={updateRating} />
               ))
             )}
           </TabsContent>
         </Tabs>
       </main>
 
-      {/* Rating Dialog */}
       <RatingDialog
         open={!!ratingTarget}
         placeName={ratingPlace?.name ?? ""}
