@@ -1,7 +1,8 @@
+import { useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowUpDown, ArrowUp, ArrowDown } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { PlaceCategory } from "@/types/place";
+import type { Place, PlaceCategory } from "@/types/place";
 import {
   restauranteSubTypeLabels,
   experienciaSubTypeLabels,
@@ -21,6 +22,7 @@ interface SubTypeFilterProps {
   onGenreChange: (v: string | "all") => void;
   sortOrder: SortOrder;
   onSortChange: (v: SortOrder) => void;
+  items: Place[];
 }
 
 export function SubTypeFilter({
