@@ -6,7 +6,7 @@ import { StarRating } from "@/components/StarRating";
 import { MapEmbed } from "@/components/MapEmbed";
 import { InstagramEmbed } from "@/components/InstagramEmbed";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
-import { type Place, categoryLabels, categoryIcons } from "@/types/place";
+import { type Place, categoryLabels, categoryIcons, restauranteSubTypeLabels, experienciaSubTypeLabels, midiaTypeLabels, midiaGenreLabels } from "@/types/place";
 
 interface PlaceCardProps {
   place: Place;
