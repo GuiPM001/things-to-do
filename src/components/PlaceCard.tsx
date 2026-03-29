@@ -81,13 +81,13 @@ export function PlaceCard({ place, onDelete, onMarkVisited, onUpdateRating }: Pl
         )}
 
         {/* Instagram Embed for restaurants */}
-        {place.category === "restaurante" && place.instagramUrl && (
-          <InstagramEmbed url={place.instagramUrl} />
+        {place.category === "restaurante" && place.embedUrl && (
+          <InstagramEmbed url={place.embedUrl} />
         )}
 
         {/* YouTube Embed for movies */}
-        {place.category === "midia" && place.instagramUrl && (
-          <YouTubeEmbed url={place.instagramUrl} />
+        {place.category === "midia" && place.embedUrl && (
+          <YouTubeEmbed url={place.embedUrl} />
         )}
 
         {/* Actions */}

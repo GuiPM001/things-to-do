@@ -1,15 +1,16 @@
 export type PlaceCategory = "restaurante" | "experiencia" | "midia" | "viagem";
 
-export type RestauranteSubType = "cafeteria" | "italiana" | "hamburguer" | "pizzaria" | "bar" | "japonesa" | "brasileira" | "mexicana" | "outro";
-export type ExperienciaSubType = "exposicao" | "museu" | "ar_livre" | "esporte" | "show" | "teatro" | "outro";
-export type MidiaType = "filme" | "serie";
+export type RestauranteSubType = "cafeteria" | "italiana" | "hamburguer" | "pizzaria" | "bar" | "asiatica" | "brasileira" | "mexicana" | "bistro" | "doceria" | "outro";
+export type ExperienciaSubType = "exposicao" | "museu" | "ar_livre" | "esporte" | "show" | "teatro" | "aula" | "outro";
+export type MidiaType = "filme" | "serie" | "anime";
 export type MidiaGenre = "terror" | "suspense" | "animacao" | "comedia" | "drama" | "acao" | "romance" | "ficcao" | "documentario" | "outro";
+export type TravelType = "nacional" | "internacional";
 
 export interface Place {
   id: string;
   name: string;
   category: PlaceCategory;
-  instagramUrl: string;
+  embedUrl: string;
   location?: string;
   visited: boolean;
   rating?: number;
@@ -39,9 +40,11 @@ export const restauranteSubTypeLabels: Record<RestauranteSubType, string> = {
   hamburguer: "Hambúrguer",
   pizzaria: "Pizzaria",
   bar: "Bar",
-  japonesa: "Japonesa",
+  asiatica: "Asiática",
   brasileira: "Brasileira",
   mexicana: "Mexicana",
+  bistro: "Bistrô",
+  doceria: "Doceria",
   outro: "Outro",
 };
 
@@ -52,12 +55,19 @@ export const experienciaSubTypeLabels: Record<ExperienciaSubType, string> = {
   esporte: "Esporte",
   show: "Show",
   teatro: "Teatro",
+  aula: "Aprendizado",
   outro: "Outro",
 };
 
 export const midiaTypeLabels: Record<MidiaType, string> = {
   filme: "Filme",
   serie: "Série",
+  anime: "Anime"
+};
+
+export const travelTypeLabels: Record<TravelType, string> = {
+  nacional: "Nacional",
+  internacional: "Internacional"
 };
 
 export const midiaGenreLabels: Record<MidiaGenre, string> = {
