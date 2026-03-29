@@ -21,7 +21,7 @@ export interface Place {
 }
 
 export const categoryLabels: Record<PlaceCategory, string> = {
-  restaurante: "Restaurantes e Cafeterias",
+  restaurante: "Gastronomia",
   experiencia: "Experiências",
   midia: "Filmes / Séries",
   viagem: "Viagens",
@@ -36,12 +36,12 @@ export const categoryIcons: Record<PlaceCategory, string> = {
 
 export const restauranteSubTypeLabels: Record<RestauranteSubType, string> = {
   cafeteria: "Cafeteria",
-  italiana: "Comida Italiana",
   hamburguer: "Hambúrguer",
   pizzaria: "Pizzaria",
   bar: "Bar",
-  asiatica: "Asiática",
   brasileira: "Brasileira",
+  italiana: "Italiana",
+  asiatica: "Asiática",
   mexicana: "Mexicana",
   bistro: "Bistrô",
   doceria: "Doceria",

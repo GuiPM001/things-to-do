@@ -23,7 +23,7 @@ export function CategoryFilter({ selected, onChange }: CategoryFilterProps) {
             selected === cat && "shadow-md shadow-primary/25"
           )}
         >
-          {cat === "all" ? "✨ Todos" : `${categoryIcons[cat]} ${categoryLabels[cat]}`}
+          {cat === "all" ? "🌟 Todos" : `${categoryIcons[cat]} ${categoryLabels[cat]}`}
         </Button>
       ))}
     </div>

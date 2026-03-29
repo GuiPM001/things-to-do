@@ -128,7 +128,7 @@ export function AddPlaceDialog({ onAdd }: AddPlaceDialogProps) {
               </SelectTrigger>
               <SelectContent className="rounded-xl">
                 <SelectItem value="restaurante">
-                  ☕ Restaurantes e Cafeterias
+                  ☕ Gastronomia
                 </SelectItem>
                 <SelectItem value="experiencia">✨ Experiências</SelectItem>
                 <SelectItem value="midia">🎬 Filmes / Séries</SelectItem>
