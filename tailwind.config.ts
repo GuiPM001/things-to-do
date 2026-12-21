@@ -13,7 +13,17 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+      },
       colors: {
+        cat: {
+          food: "hsl(var(--cat-food))",
+          exp: "hsl(var(--cat-exp))",
+          media: "hsl(var(--cat-media))",
+          trip: "hsl(var(--cat-trip))",
+        },
+        star: "hsl(var(--star))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

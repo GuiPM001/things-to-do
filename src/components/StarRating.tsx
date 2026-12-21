@@ -3,34 +3,49 @@ import { cn } from "@/lib/utils";
 
 interface StarRatingProps {
   value: number;
+  /** Sem `onChange` a avaliação é só exibida. */
   onChange?: (value: number) => void;
-  readonly?: boolean;
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
+  className?: string;
 }
 
-export function StarRating({ value, onChange, readonly = false, size = "md" }: StarRatingProps) {
-  const sizeClass = size === "sm" ? "h-4 w-4" : "h-5 w-5";
+const sizes = { sm: "h-[18px] w-[18px]", md: "h-6 w-6", lg: "h-9 w-9" };
+
+export function StarRating({ value, onChange, size = "md", className }: StarRatingProps) {
+  const stars = [1, 2, 3, 4, 5].map((n) => (
+    <Star
+      key={n}
+      aria-hidden
+      className={cn(sizes[size], n <= value ? "fill-star text-star" : "fill-transparent text-muted-foreground/50")}
+    />
+  ));
+
+  if (!onChange) {
+    return (
+      <div role="img" aria-label={`${value} de 5 estrelas`} className={cn("flex gap-0.5", className)}>
+        {stars}
+      </div>
+    );
+  }
 
   return (
-    <div className="flex gap-0.5">
-      {[1, 2, 3, 4, 5].map((star) => (
+    <div role="radiogroup" aria-label="Nota" className={cn("flex gap-0.5", className)}>
+      {[1, 2, 3, 4, 5].map((n) => (
         <button
-          key={star}
+          key={n}
           type="button"
-          disabled={readonly}
-          onClick={() => onChange?.(star)}
+          role="radio"
+          aria-checked={n === value}
+          aria-label={`${n} ${n === 1 ? "estrela" : "estrelas"}`}
+          onClick={() => onChange(n)}
           className={cn(
-            "transition-colors",
-            readonly ? "cursor-default" : "cursor-pointer hover:scale-110"
+            "flex items-center justify-center rounded-lg transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            size === "lg" ? "h-12 w-12" : "h-9 w-9",
           )}
         >
           <Star
-            className={cn(
-              sizeClass,
-              star <= value
-                ? "fill-amber-400 text-amber-400"
-                : "fill-transparent text-muted-foreground/30"
-            )}
+            aria-hidden
+            className={cn(sizes[size], n <= value ? "fill-star text-star" : "fill-transparent text-muted-foreground/50")}
           />
         </button>
       ))}

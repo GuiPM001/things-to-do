@@ -1,90 +1,103 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Design system – Lúdico e divertido */
+/* Design system: quente, legível e focado em celular. Cores em HSL. */
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 215 25% 18%;
+    --background: 30 30% 97%;
+    --foreground: 14 18% 15%;
 
     --card: 0 0% 100%;
-    --card-foreground: 215 25% 18%;
+    --card-foreground: 14 18% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 215 25% 18%;
+    --popover-foreground: 14 18% 15%;
 
-    --primary: 200 85% 45%; /* azul/teal (exploração) */
+    --primary: 349 75% 49%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 200 60% 90%; /* azul bem leve */
-    --secondary-foreground: 200 50% 25%;
+    --secondary: 28 25% 92%;
+    --secondary-foreground: 14 18% 15%;
 
-    --muted: 210 20% 94%;
-    --muted-foreground: 215 15% 45%;
+    --muted: 28 25% 92%;
+    --muted-foreground: 20 8% 38%;
 
-    --accent: 25 95% 60%; /* laranja (desejo/descoberta) */
-    --accent-foreground: 0 0% 100%;
+    --accent: 28 25% 92%;
+    --accent-foreground: 14 18% 15%;
 
-    --destructive: 0 80% 55%;
+    --destructive: 0 72% 42%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 210 20% 88%;
-    --input: 210 20% 88%;
-    --ring: 200 85% 45%;
+    --border: 28 20% 87%;
+    --input: 28 20% 87%;
+    --ring: 349 75% 49%;
 
-    --radius: 1rem;
+    --radius: 0.875rem;
 
-    --sidebar-background: 210 40% 96%;
-    --sidebar-foreground: 215 25% 18%;
-    --sidebar-primary: 200 85% 45%;
+    /* Uma cor por categoria (texto/ícone); o fundo usa a mesma cor com 10% de opacidade. */
+    --cat-food: 24 92% 34%;
+    --cat-exp: 265 56% 46%;
+    --cat-media: 216 76% 44%;
+    --cat-trip: 172 78% 24%;
+
+    --star: 38 92% 55%;
+
+    --sidebar-background: 30 30% 97%;
+    --sidebar-foreground: 14 18% 15%;
+    --sidebar-primary: 349 75% 49%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 210 20% 94%;
-    --sidebar-accent-foreground: 215 25% 18%;
-    --sidebar-border: 210 20% 88%;
-    --sidebar-ring: 200 85% 45%;
+    --sidebar-accent: 28 25% 92%;
+    --sidebar-accent-foreground: 14 18% 15%;
+    --sidebar-border: 28 20% 87%;
+    --sidebar-ring: 349 75% 49%;
   }
 
   .dark {
-    --background: 260 30% 8%;
-    --foreground: 40 30% 95%;
+    --background: 20 12% 8%;
+    --foreground: 30 25% 94%;
 
-    --card: 260 25% 12%;
-    --card-foreground: 40 30% 95%;
+    --card: 20 10% 12%;
+    --card-foreground: 30 25% 94%;
 
-    --popover: 260 25% 12%;
-    --popover-foreground: 40 30% 95%;
+    --popover: 20 10% 12%;
+    --popover-foreground: 30 25% 94%;
 
-    --primary: 262 83% 65%;
+    --primary: 349 75% 49%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 45 60% 30%;
-    --secondary-foreground: 45 93% 90%;
+    --secondary: 20 8% 18%;
+    --secondary-foreground: 30 25% 94%;
 
-    --muted: 260 20% 18%;
-    --muted-foreground: 260 15% 60%;
+    --muted: 20 8% 18%;
+    --muted-foreground: 25 10% 68%;
 
-    --accent: 340 82% 55%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 20 8% 18%;
+    --accent-foreground: 30 25% 94%;
 
-    --destructive: 0 62% 30%;
+    --destructive: 0 70% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 260 20% 20%;
-    --input: 260 20% 20%;
-    --ring: 262 83% 65%;
+    --border: 20 8% 22%;
+    --input: 20 8% 22%;
+    --ring: 349 80% 62%;
 
-    --sidebar-background: 260 30% 8%;
-    --sidebar-foreground: 40 30% 95%;
-    --sidebar-primary: 262 83% 65%;
+    --cat-food: 28 95% 66%;
+    --cat-exp: 265 85% 77%;
+    --cat-media: 213 95% 72%;
+    --cat-trip: 172 65% 56%;
+
+    --star: 38 92% 55%;
+
+    --sidebar-background: 20 12% 8%;
+    --sidebar-foreground: 30 25% 94%;
+    --sidebar-primary: 349 75% 49%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 260 20% 18%;
-    --sidebar-accent-foreground: 40 30% 95%;
-    --sidebar-border: 260 20% 20%;
-    --sidebar-ring: 262 83% 65%;
+    --sidebar-accent: 20 8% 18%;
+    --sidebar-accent-foreground: 30 25% 94%;
+    --sidebar-border: 20 8% 22%;
+    --sidebar-ring: 349 80% 62%;
   }
 }
 
@@ -93,8 +106,38 @@
     @apply border-border;
   }
 
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
-    @apply bg-background text-foreground;
-    font-family: 'Nunito', sans-serif;
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  /* Evita o zoom automático do iOS ao focar campos de texto. */
+  input,
+  textarea,
+  select {
+    font-size: max(16px, 1em);
+  }
+}
+
+@layer utilities {
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

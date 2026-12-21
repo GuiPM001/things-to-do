@@ -1,73 +1,48 @@
-# Welcome to your Lovable project
+# Nossa Lista
 
-## Project info
+Lista compartilhada de lugares, filmes e séries, experiências e viagens para fazer juntos. Itens ficam em **Queremos** até serem concluídos; ao concluir, ganham uma nota e passam para **Realizamos**.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+Next.js 16 · React 19 · Tailwind · MongoDB.
 
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Configuração
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+npm install
+cp .env.example .env   # preencha MONGODB_URI
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+| Variável      | Obrigatória | Descrição                                                                  |
+| ------------- | ----------- | -------------------------------------------------------------------------- |
+| `MONGODB_URI` | sim         | String de conexão do MongoDB (Atlas ou local).                             |
+| `MONGODB_DB`  | não         | Nome do banco. Padrão: o nome presente na URI, ou `things-to-do`.          |
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Os itens ficam na coleção `places`. O índice em `dateChange` é criado automaticamente.
+Em produção (Vercel etc.), defina `MONGODB_URI` nas variáveis de ambiente do projeto.
 
-**Use GitHub Codespaces**
+## Migrando dados do Redis
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+Se você tinha dados no Redis (chave `places-app-data`):
 
-## What technologies are used for this project?
+```sh
+npm i --no-save redis
+# defina REDIS_URL e MONGODB_URI no .env
+node --env-file=.env scripts/migrate-redis-to-mongodb.mjs
+```
 
-This project is built with:
+O script pode ser executado mais de uma vez: itens que já existem no MongoDB não são sobrescritos.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## API
 
-## How can I deploy this project?
+| Método   | Rota               | Descrição                                    |
+| -------- | ------------------ | -------------------------------------------- |
+| `GET`    | `/api/places`      | Lista os itens, do mais recente ao mais antigo |
+| `POST`   | `/api/places`      | Cria um item                                 |
+| `PATCH`  | `/api/places/:id`  | Atualiza campos de um item (`null` remove)   |
+| `DELETE` | `/api/places/:id`  | Exclui um item                               |
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+Todas as entradas são validadas com zod; links aceitam apenas `http(s)`.
 
-## Can I connect a custom domain to my Lovable project?
+## Scripts
 
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+`npm run dev` · `npm run build` · `npm run start` · `npm run lint`
